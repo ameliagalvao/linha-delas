@@ -10,7 +10,7 @@ Desenvolver um módulo capaz de receber uma receita de amigurumi em PDF, extrair
 
 ## Etapa atual
 
-Preparação e documentação inicial do projeto.
+Estrutura inicial da aplicação web criada e validada.
 
 ## Concluído
 
@@ -23,6 +23,12 @@ Preparação e documentação inicial do projeto.
 - arquivo `.gitignore` criado;
 - documentação inicial criada;
 - primeiro commit realizado.
+- aplicação web criada com React, TypeScript e Vite;
+- dependências instaladas com npm;
+- primeira interface do Linha Delas implementada;
+- servidor de desenvolvimento executado no WSL2;
+- código validado com ESLint;
+- versão de produção gerada com sucesso.
 
 ## Próximos passos
 

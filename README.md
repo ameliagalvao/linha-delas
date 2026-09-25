@@ -38,4 +38,4 @@ A primeira versão será capaz de:
 
 ## Situação atual
 
-Ambiente de desenvolvimento preparado e repositório Git inicializado.
+A estrutura inicial da aplicação web foi criada com React, TypeScript e Vite. A primeira interface responsiva do Linha Delas já pode ser executada no navegador.

@@ -30,6 +30,7 @@ Essas competências são utilizadas na criação de uma solução voltada princi
 | 25/09/2026 | Configuração da identidade local do Git e proteção do endereço de e-mail. | Segurança, privacidade e configuração de ferramentas de desenvolvimento. | Print da configuração local do Git. |
 | 25/09/2026 | Criação do README e do primeiro commit do projeto. | Documentação de software, controle de versões e boas práticas de desenvolvimento. | Print do commit `4694dc5` e do histórico do Git. |
 | 25/09/2026 | Documentação do status, das decisões técnicas e do backlog do projeto. | Arquitetura de software, modularização, planejamento e documentação técnica. | Arquivos presentes na pasta `docs`. |
+| 25/09/2026 | Criação e validação da aplicação web inicial. | React, TypeScript, Vite, desenvolvimento de interfaces, responsividade e qualidade de código. | Print da primeira tela e resultados do ESLint e da compilação de produção. |
 
 ## Orientações para atualização
 
