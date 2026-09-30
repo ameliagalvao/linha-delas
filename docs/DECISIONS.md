@@ -71,3 +71,15 @@ Evitar o armazenamento permanente dos PDFs no primeiro MVP.
 ### Motivo
 
 As receitas podem ser protegidas por direitos autorais ou conter conteúdo adquirido pela artesã. Sempre que possível, o processamento deverá acontecer no próprio dispositivo.
+
+## 2026-09-30 — Separação do domínio de receitas
+
+**Decisão:** manter os tipos e as regras de negócio das receitas em
+`apps/web/src/domain/recipe`, separados da interface e da futura leitura de PDFs.
+
+**Motivação:** permitir que o cálculo seja testado e reutilizado sem depender
+do React, do navegador ou da tecnologia usada para extrair o conteúdo do PDF.
+
+**Consequências:** mudanças na interface ou no leitor de PDF não deverão alterar
+diretamente as regras de cálculo. As carreiras não identificadas são sinalizadas
+em vez de serem consideradas silenciosamente como zero.

@@ -8,6 +8,10 @@ O backlog reúne as funcionalidades e tarefas previstas para o projeto. A ordem 
 - [x] inicializar o repositório Git;
 - [x] criar a documentação inicial;
 - [X] criar a aplicação com React, TypeScript e Vite;
+- [x] Modelar receitas, partes e carreiras em TypeScript
+- [x] Criar cálculo inicial do total de pontos
+- [x] Sinalizar carreiras com contagem não identificada
+- [x] Configurar testes unitários com Vitest
 - [ ] configurar os testes automatizados;
 - [ ] definir a organização dos módulos.
 

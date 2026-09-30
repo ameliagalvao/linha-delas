@@ -10,7 +10,10 @@ Desenvolver um módulo capaz de receber uma receita de amigurumi em PDF, extrair
 
 ## Etapa atual
 
-Estrutura inicial da aplicação web criada e validada.
+O domínio inicial de receitas foi modelado em TypeScript. A aplicação já
+consegue somar os pontos das carreiras, considerar partes repetidas e sinalizar
+carreiras cuja contagem ainda não foi identificada. A regra foi validada com
+testes unitários automatizados utilizando Vitest.
 
 ## Concluído
 
