@@ -10,10 +10,10 @@ Desenvolver um módulo capaz de receber uma receita de amigurumi em PDF, extrair
 
 ## Etapa atual
 
-O domínio inicial de receitas foi modelado em TypeScript. A aplicação já
-consegue somar os pontos das carreiras, considerar partes repetidas e sinalizar
-carreiras cuja contagem ainda não foi identificada. A regra foi validada com
-testes unitários automatizados utilizando Vitest.
+Foi implementado o primeiro interpretador de texto de receitas. O sistema
+reconhece diferentes marcadores de carreira em português e inglês, extrai a
+contagem declarada entre parênteses e converte blocos de texto em listas
+estruturadas de carreiras. A implementação possui 21 testes automatizados.
 
 ## Concluído
 

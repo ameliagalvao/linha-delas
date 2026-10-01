@@ -1,0 +1,73 @@
+import { describe, expect, it } from 'vitest'
+import { parseRecipeRow } from './parseRecipeRow'
+
+describe('parseRecipeRow', () => {
+  it.each([
+    [
+      'Carreira 3: (1 pb, 1 aum) 6 vezes (18)',
+      {
+        number: 3,
+        instruction: '(1 pb, 1 aum) 6 vezes (18)',
+        stitchCount: 18,
+      },
+    ],
+    [
+      'Carr. 1: 6 pb no anel mágico (6)',
+      {
+        number: 1,
+        instruction: '6 pb no anel mágico (6)',
+        stitchCount: 6,
+      },
+    ],
+    [
+      'R2 - 6 aumentos (12)',
+      {
+        number: 2,
+        instruction: '6 aumentos (12)',
+        stitchCount: 12,
+      },
+    ],
+    [
+      '4. 18 pb',
+      {
+        number: 4,
+        instruction: '18 pb',
+        stitchCount: null,
+      },
+    ],
+    [
+    'Rnd 5: 24 sc (24)',
+    {
+        number: 5,
+        instruction: '24 sc (24)',
+        stitchCount: 24,
+    },
+    ],
+    [
+    'Row 6 - 24 sc (24)',
+    {
+        number: 6,
+        instruction: '24 sc (24)',
+        stitchCount: 24,
+    },
+    ],
+    [
+    'Round 7: 30 sc (30)',
+    {
+        number: 7,
+        instruction: '30 sc (30)',
+        stitchCount: 30,
+    },
+    ],
+  ])('interpreta a linha "%s"', (line, expectedRow) => {
+    expect(parseRecipeRow(line)).toEqual(expectedRow)
+  })
+
+  it.each([
+    'Materiais: agulha 2.5 mm',
+    'Repita por 6 carreiras',
+    '',
+  ])('ignora a linha que não representa uma carreira: "%s"', (line) => {
+    expect(parseRecipeRow(line)).toBeNull()
+  })
+})

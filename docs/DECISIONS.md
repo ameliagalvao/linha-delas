@@ -83,3 +83,18 @@ do React, do navegador ou da tecnologia usada para extrair o conteúdo do PDF.
 **Consequências:** mudanças na interface ou no leitor de PDF não deverão alterar
 diretamente as regras de cálculo. As carreiras não identificadas são sinalizadas
 em vez de serem consideradas silenciosamente como zero.
+
+## 2026-10-01 — Interpretador independente da leitura de PDF
+
+**Decisão:** desenvolver a interpretação das receitas a partir de texto simples,
+sem dependência direta da tecnologia que realizará a leitura do PDF.
+
+**Motivação:** permitir que o interpretador seja testado isoladamente e receba
+texto proveniente de diferentes fontes, como PDFs, OCR ou entrada manual.
+
+**Formato inicial:** são reconhecidos os marcadores `Carreira`, `Carr`, `R`,
+`Rnd`, `Row`, `Round` e numeração seguida de ponto. A contagem de pontos é
+considerada segura quando aparece entre parênteses no final da linha.
+
+**Consequência:** linhas não reconhecidas são ignoradas e contagens ausentes
+recebem `null`, evitando que o sistema invente valores.

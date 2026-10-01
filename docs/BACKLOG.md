@@ -12,6 +12,10 @@ O backlog reúne as funcionalidades e tarefas previstas para o projeto. A ordem 
 - [x] Criar cálculo inicial do total de pontos
 - [x] Sinalizar carreiras com contagem não identificada
 - [x] Configurar testes unitários com Vitest
+- [x] Extrair a contagem explícita no final de uma carreira
+- [x] Interpretar carreiras em formatos portugueses e ingleses
+- [x] Converter blocos de texto em listas de carreiras
+- [x] Validar o interpretador por meio de TDD
 - [ ] configurar os testes automatizados;
 - [ ] definir a organização dos módulos.
 
