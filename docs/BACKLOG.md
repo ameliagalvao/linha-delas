@@ -1,67 +1,154 @@
-# Backlog do Linha Delas
+# Acompanhamento do Linha Delas
+**Iniciativa:** Miigu by Mia
 
-O backlog reúne as funcionalidades e tarefas previstas para o projeto. A ordem poderá ser ajustada durante o desenvolvimento.
+**Responsável:** Amelia Galvao
 
-## Prioridade 1 — Estrutura inicial
+**Última atualização:** 14/10/2026 — aula 6
 
-- [x] preparar o ambiente de desenvolvimento;
-- [x] inicializar o repositório Git;
-- [x] criar a documentação inicial;
-- [X] criar a aplicação com React, TypeScript e Vite;
-- [x] Modelar receitas, partes e carreiras em TypeScript
-- [x] Criar cálculo inicial do total de pontos
-- [x] Sinalizar carreiras com contagem não identificada
-- [x] Configurar testes unitários com Vitest
-- [x] Extrair a contagem explícita no final de uma carreira
-- [x] Interpretar carreiras em formatos portugueses e ingleses
-- [x] Converter blocos de texto em listas de carreiras
-- [x] Validar o interpretador por meio de TDD
-- [ ] configurar os testes automatizados;
-- [ ] definir a organização dos módulos.
+Este documento reúne o estado do projeto, as tarefas pendentes e o histórico
+das aulas com suas decisões e competências aplicadas. Consolida o antigo
+backlog e os documentos DECISIONS.md, PROJECT_STATUS.md e
+REGISTRO-ATIVIDADES.md.
 
-## Prioridade 2 — Domínio da receita
+## Objetivo e escopo
 
-- [ ] definir a estrutura de uma receita;
-- [ ] representar partes e carreiras;
-- [ ] criar um dicionário de abreviações de crochê;
-- [ ] reconhecer pontos básicos;
-- [ ] reconhecer aumentos e diminuições;
-- [ ] interpretar repetições;
-- [ ] calcular o total de pontos de uma carreira;
-- [ ] calcular o total de pontos de uma parte;
-- [ ] calcular o total de pontos da receita;
-- [ ] criar testes para as regras de contagem.
+O Linha Delas busca apoiar a precificação e a valorização do trabalho de mulheres artesãs, incluindo profissionais de baixa renda e com pouco contato com tecnologia. A interface deve considerar dificuldades de visão e utilizar linguagem simples.
 
-## Prioridade 3 — Leitura de PDF
+O objetivo do MVP é receber uma receita de amigurumi em PDF com texto selecionável, extrair suas instruções e apoiar a contagem de pontos, com revisão pela artesã. Esse fluxo ainda está em desenvolvimento: a leitura do PDF e o cálculo do domínio existem, mas a tela ainda não apresenta o total da receita.
 
-- [ ] permitir a seleção de um arquivo PDF;
-- [ ] validar o tipo e o tamanho do arquivo;
-- [ ] extrair textos de PDFs selecionáveis;
-- [ ] identificar possíveis partes da receita;
-- [ ] identificar possíveis carreiras;
-- [ ] informar trechos não reconhecidos;
-- [ ] permitir que a artesã revise os dados;
-- [ ] evitar o armazenamento permanente do arquivo.
+O projeto aplica conhecimentos de requisitos, desenvolvimento web, modelagem de dados, arquitetura, algoritmos, testes, usabilidade, acessibilidade, privacidade e controle de versões. Inteligência artificial e recursos específicos de PWA/mobile são possibilidades futuras, ainda não implementadas.
 
-## Prioridade 4 — Experiência da usuária
+## Estado atual
 
-- [ ] utilizar textos grandes e legíveis;
-- [ ] garantir contraste adequado;
-- [ ] utilizar linguagem simples;
-- [ ] criar botões grandes;
-- [ ] reduzir a quantidade de informações por tela;
-- [ ] explicar como o resultado foi calculado;
-- [ ] realizar testes com artesãs.
+- Ambiente Windows com WSL2/Linux, fish, VS Code e Node.js 24 gerenciado pelo fnm; versão registrada em `.node-version`.
+- Repositório Git inicializado, identidade configurada, proteção do e-mail e `.gitignore` preparados; primeiro commit registrado como `4694dc5`.
+- Aplicação React, TypeScript e Vite criada em `apps/web`, com primeira interface e validações de ESLint e build realizadas durante o desenvolvimento.
+- Tipos de receitas, partes e carreiras e regras de cálculo separados da interface em `apps/web/src/domain/recipe`.
+- Cálculo inicial sobre receitas já estruturadas, sinalizando carreiras com contagem não identificada.
+- Testes unitários configurados com Vitest e desenvolvimento do interpretador guiado por testes.
+- Parser de texto com marcadores `Carreira`, `Carr`, `R`, `Rnd`, `Row`, `Round`, `V`, `C` e `Volta`, incluindo espaço entre o marcador e o número, além de numeração seguida de ponto.
+- Extração de totais numéricos entre parênteses no final da instrução; contagens ausentes são representadas por `null`.
+- Seleção de PDF e extração local de texto com PDF.js, separada do domínio de receitas.
+- Exibição do texto extraído, da quantidade de páginas processadas e de mensagens para ausência de texto ou falha de leitura.
+- Aviso quando o texto extraído não contém carreiras com totais reconhecidos pelo parser.
+- Interface inicial com fontes maiores, contraste, campos rotulados e mensagens de estado; avaliação de acessibilidade com usuárias ainda pendente.
 
-## Funcionalidades futuras
+## Limitações conhecidas
 
-- [ ] estimar o tempo necessário para produzir a peça;
-- [ ] calcular o valor da hora de trabalho;
-- [ ] calcular gastos com materiais;
-- [ ] considerar custos indiretos;
-- [ ] calcular margem de lucro;
-- [ ] estimar uma peça a partir de uma fotografia;
-- [ ] comparar o preço calculado com preços de mercado;
-- [ ] oferecer conteúdo educativo sobre precificação;
-- [ ] utilizar OCR em PDFs digitalizados;
-- [ ] disponibilizar a aplicação para Android e iOS.
+- PDFs com instruções em imagens precisam de OCR, ainda não implementado. Um PDF pode conter texto selecionável apenas em marcas de identificação do comprador.
+- Extrair texto ou reconhecer algumas carreiras não garante a leitura completa da receita. O aviso atual é uma verificação inicial, não uma validação de completude.
+- Intervalos de carreiras ainda não são interpretados. A proteção atual impede que um intervalo seja tratado como uma única carreira.
+- Linhas não reconhecidas são descartadas pelo parser atual. Uma carreira reconhecida sem total recebe `null`; uma linha descartada não aparece automaticamente como pendência. Portanto, o cálculo das carreiras reconhecidas pode omitir instruções do PDF.
+- Totais em outros formatos, instruções quebradas entre linhas e layouts em colunas ainda exigem tratamento.
+- Partes, multiplicidades como “faça 2” e alternativas de uma mesma receita ainda não são identificadas automaticamente no PDF.
+- A tela permite conferir o texto, mas ainda não oferece edição dos dados estruturados nem o total de pontos da receita.
+- A validação inicial verifica a extensão do arquivo e tenta abri-lo com o leitor; limite de tamanho e validações adicionais ainda estão pendentes.
+- Ainda não há OCR, IA, precificação, comparação de mercado ou instalação como PWA implementados.
+
+## Próximos passos
+
+### Contagem e revisão — prioridade imediata
+
+- [ ] Interpretar intervalos de carreiras com testes, começando por casos como `V 7-10: pb em cada pb (24)` → quatro carreiras, 96 pontos.
+- [ ] Preservar trechos não reconhecidos e informar pendências, evitando apresentar um total parcial como completo.
+- [ ] Tratar outros formatos de totais e instruções divididas em mais de uma linha.
+- [ ] Preservar contexto de páginas e blocos na extração e tratar a ordem de leitura em colunas.
+- [ ] Identificar partes, repetições de peças e alternativas, permitindo selecionar a versão desejada.
+- [ ] Permitir revisão e correção das carreiras e partes pela artesã.
+- [ ] Integrar os dados revisados ao cálculo, exibindo totais por parte e por receita, pendências e explicação do resultado.
+- [ ] Ampliar os testes a cada novo formato e regra de contagem.
+
+### Robustez e experiência da usuária
+
+- [ ] Definir limite de tamanho e ampliar as validações do arquivo PDF.
+- [ ] Criar um dicionário de abreviações de crochê.
+- [ ] Interpretar pontos básicos, aumentos, diminuições e repetições para calcular carreiras sem total declarado.
+- [ ] Manter textos legíveis, contraste, botões grandes, linguagem simples e pouca informação por tela; verificar teclado, foco e ampliação da interface.
+- [ ] Realizar testes com artesãs e ajustar o fluxo conforme as dificuldades observadas.
+
+### Evoluções futuras
+
+- [ ] Adicionar OCR para instruções presentes em imagens.
+- [ ] Estimar tempo de produção, calcular valor da hora de trabalho, materiais, custos indiretos e margem de lucro.
+- [ ] Avaliar estimativas a partir de fotografias e uso de IA como apoio à interpretação.
+- [ ] Comparar o preço calculado com referências de mercado, sem substituir a remuneração calculada por uma média de anúncios.
+- [ ] Oferecer conteúdo educativo sobre precificação e valorização do trabalho artesanal.
+- [ ] Preparar a aplicação como PWA para uso em computadores, Android e iOS.
+
+## Histórico das aulas e decisões
+
+### Aula 1 — Preparação do ambiente (24/09/2026)
+
+**Entregas:** análise inicial do problema social; verificação do WSL2, Node.js, npm, Git e fnm; atualização do Node.js; criação do diretório do projeto e inicialização do Git; registro da versão do Node.
+
+**Competências:** levantamento de requisitos, planejamento, sistemas operacionais, Linux, gerenciamento de ferramentas e controle de versões.
+
+**Evidências:** anotações iniciais e prints das versões, do sistema operacional, de `git init`, de `.node-version` e de `git status`.
+
+### Aula 2 — Planejamento e documentação (25/09/2026)
+
+**Entregas:** configuração da identidade local do Git e proteção do endereço de e-mail; README, primeiro commit e documentação de status, decisões e backlog.
+
+**Decisões e motivos:**
+
+- Desenvolver módulos separados para leitura de PDF, interpretação, contagem, estimativa de tempo e precificação, reduzindo o impacto de mudanças entre funcionalidades.
+- Utilizar TypeScript para explicitar os formatos dos dados e detectar determinados erros antes da execução.
+- Iniciar com React e Vite para desenvolver e testar uma aplicação web adaptada a celulares; manter a lógica reutilizável.
+- Começar com PDFs selecionáveis para evitar a necessidade de serviços pagos; acrescentar OCR posteriormente.
+- Manter cálculos determinísticos e verificáveis. IA poderá auxiliar na interpretação, mas não substituir a transparência do cálculo.
+- Prever revisão e correção pela artesã, pois receitas apresentam variações de escrita e podem gerar resultados incertos.
+- Processar os PDFs no próprio dispositivo e evitar armazenamento permanente no MVP, considerando conteúdo autoral e dados presentes nos arquivos.
+
+**Competências:** documentação, requisitos, arquitetura, modularização, privacidade e controle de versões.
+
+**Evidências:** arquivos de documentação, configuração local do Git e histórico do primeiro commit `4694dc5`.
+
+### Aula 3 — Aplicação web inicial (25/09/2026)
+
+**Entregas:** criação da aplicação React com TypeScript e Vite; instalação de dependências; primeira interface; execução do servidor no WSL2; validação com ESLint e geração da versão de produção.
+
+**Competências:** desenvolvimento web, componentes de interface, responsividade, ferramentas de desenvolvimento e qualidade de código.
+
+**Evidências:** primeira tela, resultados do ESLint e do build.
+
+### Aula 4 — Modelagem e cálculo (30/09/2026)
+
+**Entregas:** modelagem de receitas, partes e carreiras; regra inicial de cálculo; indicação de contagens não identificadas; testes unitários com Vitest.
+
+**Decisão:** manter os tipos e as regras em `apps/web/src/domain/recipe`, sem dependência de React ou do leitor de PDF. Isso permite testar e reutilizar o cálculo isoladamente. Contagens ausentes devem ser sinalizadas, não consideradas silenciosamente como zero.
+
+**Competências:** modelagem de dados, TypeScript, algoritmos, modularização, testes de software e controle de versões.
+
+**Evidências:** código do domínio, testes e registros de execução da aula.
+
+### Aula 5 — Interpretação de texto (01/10/2026)
+
+**Entregas:** extração de totais declarados; interpretação de carreiras em formatos portugueses e ingleses; conversão de blocos de texto em listas de carreiras; aplicação de TDD. Ao final dessa etapa, o status registrava 21 testes automatizados.
+
+**Decisão:** o interpretador recebe texto simples e não depende da tecnologia de leitura do PDF. Assim, poderá receber texto proveniente de PDF, OCR ou entrada manual. O formato inicial utiliza o número entre parênteses ao final da instrução; isso identifica um total declarado, mas não verifica se ele corresponde às operações da receita.
+
+**Limitação identificada:** ignorar linhas não reconhecidas simplificou o primeiro parser, mas exige evolução para preservar pendências antes de apresentar resultados completos.
+
+**Competências:** processamento de texto, expressões regulares, TypeScript, TDD, testes e separação de responsabilidades.
+
+**Evidências:** implementação do interpretador, testes e resultados de execução.
+
+### Aula 6 — Extração de texto de PDF (outubro/2026, até 14/10)
+
+**Entregas:** leitura local com PDF.js, componente de seleção e exibição do texto, mensagens de erro e estados de processamento. Inclusão dos marcadores `V`, `C` e `Volta`, com ou sem espaço antes do número, e proteção contra a interpretação de intervalos como carreiras isoladas. A última execução de testes registrada durante a aula apresentou 27 testes aprovados.
+
+**Validação com receitas reais:** o Labrador permitiu testar os novos marcadores; Lara não retornou texto; Ansiedade retornou texto de identificação do comprador, sem as instruções da receita. A mensagem foi ajustada para distinguir extração de texto de reconhecimento das carreiras. O comportamento dos cenários após o ajuste foi confirmado pela desenvolvedora.
+
+**Decisão:** manter a extração em `infrastructure/pdf`, a interpretação em `domain/recipe` e a comunicação dos resultados na interface. Não inferir que a receita foi integralmente lida apenas porque algum texto foi extraído; ausência de carreiras reconhecidas também pode indicar uma notação ainda não suportada.
+
+**Competências:** integração de bibliotecas, processamento assíncrono, leitura de arquivos, tratamento de erros, modularização, testes de regressão, usabilidade e privacidade.
+
+**Evidências:** leitor de PDF, alterações e testes do parser, prints dos cenários e resultados de validação. Os PDFs e os dados pessoais dos compradores não precisam integrar o repositório.
+
+**Documentação:** os quatro arquivos anteriores foram consolidados neste acompanhamento, removendo tarefas duplicadas e corrigindo a tabela do registro de atividades. O README permanece como apresentação e guia de execução. O relatório acadêmico com prints permanece separado.
+
+## Como manter este documento
+
+Ao terminar uma aula, atualizar o estado atual e as limitações, ajustar as tarefas pendentes e acrescentar um registro breve com entregas, decisões relevantes, competências e evidências. Não repetir o mesmo andamento em outros arquivos.
+
+Atualizar o README somente quando a apresentação do projeto ou as instruções de instalação, execução e testes mudarem. Usar este histórico como base para o relatório acadêmico, sem registro de duração neste documento.

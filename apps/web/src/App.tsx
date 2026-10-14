@@ -1,4 +1,5 @@
 import './App.css'
+import { PdfRecipeReader } from './components/PdfRecipeReader'
 
 function App() {
   return (
@@ -21,13 +22,7 @@ function App() {
           </p>
         </div>
 
-        <button type="button" disabled>
-          Enviar receita em PDF
-        </button>
-
-        <p className="helper-text">
-          A leitura de arquivos será implementada nas próximas etapas.
-        </p>
+        <PdfRecipeReader />
       </section>
     </main>
   )

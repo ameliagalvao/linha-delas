@@ -70,4 +70,21 @@ describe('parseRecipeRow', () => {
   ])('ignora a linha que não representa uma carreira: "%s"', (line) => {
     expect(parseRecipeRow(line)).toBeNull()
   })
+
+  it.each(['V1', 'V 1', 'v 1', 'C 1', 'Volta 1'])(
+  'reconhece o identificador %s',
+  (label) => {
+    expect(parseRecipeRow(`${label}: 6 pb no CM (6)`)).toEqual({
+      number: 1,
+      instruction: '6 pb no CM (6)',
+      stitchCount: 6,
+    })
+  },
+)
+
+it('não interpreta um intervalo como uma carreira isolada', () => {
+  expect(
+    parseRecipeRow('V 7-10: pb em cada pb (24)'),
+  ).toBeNull()
+})
 })
