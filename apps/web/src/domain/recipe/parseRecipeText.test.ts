@@ -41,4 +41,23 @@ describe('parseRecipeText', () => {
 
     expect(parseRecipeText(text)).toEqual([])
   })
+
+  it('combina carreiras isoladas e intervalos na ordem do texto', () => {
+  const text = [
+    'Cabeça',
+    'V 6: pb em cada pb (24)',
+    'V 7-10: pb em cada pb (24)',
+    'V 11: (2 pb, dim) repetir (18)',
+  ].join('\n')
+
+  const rows = parseRecipeText(text)
+
+  expect(rows.map(row => row.number)).toEqual([
+    6, 7, 8, 9, 10, 11,
+  ])
+
+  expect(rows.map(row => row.stitchCount)).toEqual([
+    24, 24, 24, 24, 24, 18,
+  ])
+})
 })

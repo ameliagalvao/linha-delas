@@ -37,7 +37,7 @@ O projeto aplica conhecimentos de requisitos, desenvolvimento web, modelagem de 
 
 - PDFs com instruções em imagens precisam de OCR, ainda não implementado. Um PDF pode conter texto selecionável apenas em marcas de identificação do comprador.
 - Extrair texto ou reconhecer algumas carreiras não garante a leitura completa da receita. O aviso atual é uma verificação inicial, não uma validação de completude.
-- Intervalos de carreiras ainda não são interpretados. A proteção atual impede que um intervalo seja tratado como uma única carreira.
+- Intervalos com os marcadores suportados, ou sem marcador, são expandidos em carreiras individuais. Formatos ainda não reconhecidos e intervalos inválidos continuam sem uma indicação específica de pendência na interface.
 - Linhas não reconhecidas são descartadas pelo parser atual. Uma carreira reconhecida sem total recebe `null`; uma linha descartada não aparece automaticamente como pendência. Portanto, o cálculo das carreiras reconhecidas pode omitir instruções do PDF.
 - Totais em outros formatos, instruções quebradas entre linhas e layouts em colunas ainda exigem tratamento.
 - Partes, multiplicidades como “faça 2” e alternativas de uma mesma receita ainda não são identificadas automaticamente no PDF.
@@ -49,7 +49,7 @@ O projeto aplica conhecimentos de requisitos, desenvolvimento web, modelagem de 
 
 ### Contagem e revisão — prioridade imediata
 
-- [ ] Interpretar intervalos de carreiras com testes, começando por casos como `V 7-10: pb em cada pb (24)` → quatro carreiras, 96 pontos.
+- [X] Interpretar intervalos de carreiras com testes, começando por casos como `V 7-10: pb em cada pb (24)` → quatro carreiras, 96 pontos.
 - [ ] Preservar trechos não reconhecidos e informar pendências, evitando apresentar um total parcial como completo.
 - [ ] Tratar outros formatos de totais e instruções divididas em mais de uma linha.
 - [ ] Preservar contexto de páginas e blocos na extração e tratar a ordem de leitura em colunas.
@@ -146,6 +146,29 @@ O projeto aplica conhecimentos de requisitos, desenvolvimento web, modelagem de 
 **Evidências:** leitor de PDF, alterações e testes do parser, prints dos cenários e resultados de validação. Os PDFs e os dados pessoais dos compradores não precisam integrar o repositório.
 
 **Documentação:** os quatro arquivos anteriores foram consolidados neste acompanhamento, removendo tarefas duplicadas e corrigindo a tabela do registro de atividades. O README permanece como apresentação e guia de execução. O relatório acadêmico com prints permanece separado.
+
+### Aula 7 — Intervalos de carreiras (15/10/2026)
+
+**Entregas:** criação de `parseRecipeRowRange` e integração ao
+`parseRecipeText`. Intervalos são expandidos incluindo a primeira
+e a última carreira, preservando a instrução e o total declarado.
+
+**Formatos:** marcadores em português e inglês, numeração sem marcador
+e diferentes tipos de traço entre os números.
+
+**Decisões:** não corrigir automaticamente intervalos invertidos;
+manter contagens ausentes como `null`; reutilizar a extração de totais
+e o modelo de carreira existentes.
+
+**Validação:** 48 testes automatizados aprovados, incluindo testes
+da interpretação de intervalos e da integração com blocos de texto.
+
+**Competências:** processamento de texto, expressões regulares,
+estruturas de repetição, manipulação de listas, modularização,
+TDD e testes de regressão.
+
+**Próximo passo:** preservar trechos não reconhecidos e apresentar
+pendências, evitando tratar uma leitura parcial como completa.
 
 ## Como manter este documento
 
