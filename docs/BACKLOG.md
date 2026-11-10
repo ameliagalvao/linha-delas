@@ -170,6 +170,38 @@ TDD e testes de regressão.
 **Próximo passo:** preservar trechos não reconhecidos e apresentar
 pendências, evitando tratar uma leitura parcial como completa.
 
+### Aula 8 — Conferência da leitura de receitas — 10/11/2026
+
+Implementado:
+- Análise do texto com preservação dos trechos não reconhecidos e de sua posição.
+- Interface para conferir carreiras sem total e trechos não reconhecidos.
+- Reaproveitamento da análise pelo interpretador de texto.
+- Regra para não classificar listas numeradas sem total explícito como carreiras.
+- Associação de um total isolado entre parênteses à carreira com marcador imediatamente anterior, quando ela está sem total.
+
+Validação:
+- 62 testes automatizados aprovados.
+- ESLint executado sem erros.
+- Compilação de produção concluída.
+- Teste com receita real: 131 carreiras reconhecidas,
+  3 carreiras sem total identificado e 402 trechos não reconhecidos.
+
+Limitações:
+- Instruções distribuídas em várias linhas ainda exigem revisão.
+- Os trechos não reconhecidos incluem títulos, observações e instruções.
+- Reconhecer carreiras não garante a leitura completa da receita.
+- A revisão ainda é apenas visual, sem edição dos dados na interface.
+
+Competências aplicadas:
+- Processamento de texto, expressões regulares, modelagem em TypeScript,
+  modularização, testes automatizados e desenvolvimento de interfaces.
+
+Próximos passos:
+- Tratar instruções de carreiras distribuídas em várias linhas.
+- Melhorar a organização dos trechos apresentados para conferência.
+- Avaliar a otimização do carregamento do JavaScript,
+  considerando o aviso de tamanho emitido no build.
+
 ## Como manter este documento
 
 Ao terminar uma aula, atualizar o estado atual e as limitações, ajustar as tarefas pendentes e acrescentar um registro breve com entregas, decisões relevantes, competências e evidências. Não repetir o mesmo andamento em outros arquivos.

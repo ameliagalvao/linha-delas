@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { extractPdfText } from '../infrastructure/pdf/extractPdfText'
 import type { ExtractedPdfText } from '../infrastructure/pdf/extractPdfText'
-import { parseRecipeText } from '../domain/recipe/parseRecipeText'
+import { analyzeRecipeText } from '../domain/recipe/analyzeRecipeText'
 import './PdfRecipeReader.css'
 
 export function PdfRecipeReader() {
@@ -13,11 +13,15 @@ export function PdfRecipeReader() {
   const [fileName, setFileName] = useState('')
   const [result, setResult] = useState<ExtractedPdfText | null>(null)
   
-  const hasRecognizedStitchCounts = result
-  ? parseRecipeText(result.text).some(
-      row => row.stitchCount !== null,
-    )
-  : false
+  const analysis = result
+    ? analyzeRecipeText(result.text)
+    : null
+
+  const hasRecognizedStitchCounts =
+    analysis?.rows.some(row => row.stitchCount !== null) ?? false
+
+  const rowsWithoutStitchCount =
+    analysis?.rows.filter(row => row.stitchCount === null) ?? []
 
   async function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0]
@@ -120,6 +124,77 @@ export function PdfRecipeReader() {
             readOnly
             rows={14}
           />
+          {analysis && (
+            <div className="recipe-review">
+              <h3>Conferência da leitura</h3>
+
+              <p>
+                Carreiras reconhecidas: {analysis.rows.length}.
+                Confira o resultado com a receita original: reconhecer
+                carreiras não garante que todas as instruções foram lidas.
+              </p>
+
+              {rowsWithoutStitchCount.length > 0 && (
+                <details>
+                  <summary>
+                    Ver carreiras sem total identificado (
+                    {rowsWithoutStitchCount.length})
+                  </summary>
+
+                  <p>
+                    Confira se estes trechos são realmente carreiras de crochê
+                    e se o total aparece em outra linha da receita.
+                  </p>
+
+                  <ul>
+                    {rowsWithoutStitchCount.map((row, index) => (
+                      <li key={index}>
+                        <strong>Carreira indicada: {row.number}</strong>
+                        <p className="recipe-review-text">
+                          {row.instruction}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+
+              {analysis.unrecognizedLines.length > 0 ? (
+                <details>
+                  <summary>
+                    Ver trechos não reconhecidos como carreiras (
+                    {analysis.unrecognizedLines.length})
+                  </summary>
+
+                  <p>
+                    Estes trechos podem conter títulos, observações ou
+                    instruções importantes. Eles ainda não foram
+                    interpretados como carreiras.
+                  </p>
+
+                  <p>
+                    Os números indicam as linhas do texto extraído,
+                    não as linhas da página original do PDF.
+                  </p>
+
+                  <ul>
+                    {analysis.unrecognizedLines.map(line => (
+                      <li key={line.lineNumber}>
+                        <strong>Linha {line.lineNumber}</strong>
+                        <p className="recipe-review-text">{line.text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : (
+                <p>
+                  Nenhum trecho de texto ficou sem reconhecimento como
+                  carreira. Ainda é necessário conferir as contagens
+                  e a integridade da leitura com o PDF original.
+                </p>
+              )}
+            </div>
+          )}
         </div>
       )}
     </section>

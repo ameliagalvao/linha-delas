@@ -29,11 +29,7 @@ describe('parseRecipeRow', () => {
     ],
     [
       '4. 18 pb',
-      {
-        number: 4,
-        instruction: '18 pb',
-        stitchCount: null,
-      },
+      null,
     ],
     [
     'Rnd 5: 24 sc (24)',
@@ -86,5 +82,29 @@ it('não interpreta um intervalo como uma carreira isolada', () => {
   expect(
     parseRecipeRow('V 7-10: pb em cada pb (24)'),
   ).toBeNull()
+})
+it.each([
+  '1. Leia toda a receita antes de começar a crochetar',
+  '6. Tempo estimado para concluir o amigurumi: 6 horas.',
+  '1. O primeiro passo é costurar as orelhas à cabeça.',
+  '4. E agora puxe outra laçada para fazer um pb.',
+])('não assume que uma lista numerada sem total é carreira: "%s"', line => {
+  expect(parseRecipeRow(line)).toBeNull()
+})
+
+it('mantém uma carreira com marcador mesmo sem total', () => {
+  expect(parseRecipeRow('V 1: 6 pb no anel mágico')).toEqual({
+    number: 1,
+    instruction: '6 pb no anel mágico',
+    stitchCount: null,
+  })
+})
+
+it('reconhece uma carreira numerada com total explícito', () => {
+  expect(parseRecipeRow('1. 6 pb no anel mágico (6)')).toEqual({
+    number: 1,
+    instruction: '6 pb no anel mágico (6)',
+    stitchCount: 6,
+  })
 })
 })
