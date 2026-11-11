@@ -202,6 +202,34 @@ Próximos passos:
 - Avaliar a otimização do carregamento do JavaScript,
   considerando o aviso de tamanho emitido no build.
 
+### Aula 9 — Continuações de carreiras em duas linhas — 11/11/2026
+
+Implementado:
+- Associação de uma repetição como "6 vezes (18)" à carreira
+  imediatamente anterior, sem total, terminada em parêntese.
+- Associação de uma lista simples com pb, aum e dim e total
+  explícito à carreira anterior terminada em vírgula.
+- Preservação dos trechos que não atendem às regras de associação.
+
+Validação:
+- 67 testes automatizados aprovados.
+- ESLint executado sem erros.
+- Compilação de produção concluída, com o aviso de tamanho
+  do JavaScript já registrado anteriormente.
+- Testes verificam a separação da próxima carreira, a interrupção
+  por linha em branco e a preservação de observações.
+
+Limitações:
+- As novas regras cobrem formatos específicos em duas linhas.
+- Instruções narrativas e continuações mais complexas ainda
+  exigem revisão.
+- O total é extraído da receita; as operações de crochê
+  ainda não são calculadas a partir das instruções.
+
+Competências aplicadas:
+- Desenvolvimento orientado por testes, expressões regulares,
+  processamento de texto e manutenção de regras de domínio.
+
 ## Como manter este documento
 
 Ao terminar uma aula, atualizar o estado atual e as limitações, ajustar as tarefas pendentes e acrescentar um registro breve com entregas, decisões relevantes, competências e evidências. Não repetir o mesmo andamento em outros arquivos.

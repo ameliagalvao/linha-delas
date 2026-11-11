@@ -14,6 +14,12 @@ export type RecipeTextAnalysis = {
 
 const isolatedStitchCountPattern = /^\((\d+)\)\s*[.!]?$/
 
+const repetitionContinuationPattern =
+  /^\d+\s+vezes\s+\((\d+)\)\s*[.!]?$/i
+
+const stitchListContinuationPattern =
+  /^(?:\d+\s+(?:pb|aum|dim)\s*,\s*)*\d+\s+(?:pb|aum|dim)\s+\((\d+)\)\s*[.!]?$/i
+
 export function analyzeRecipeText(
   text: string,
 ): RecipeTextAnalysis {
@@ -37,7 +43,37 @@ export function analyzeRecipeText(
       return
     }
 
-    // A associação só pode acontecer na linha imediatamente seguinte.
+    const repetitionContinuation = normalizedLine.match(
+      repetitionContinuationPattern,
+    )
+
+    if (
+      pendingRow !== null &&
+      pendingRow.instruction.trim().endsWith(')') &&
+      repetitionContinuation !== null
+    ) {
+      pendingRow.instruction += ` ${normalizedLine}`
+      pendingRow.stitchCount = Number(repetitionContinuation[1])
+      pendingRow = null
+      return
+    }
+
+    const stitchListContinuation = normalizedLine.match(
+      stitchListContinuationPattern,
+    )
+
+    if (
+      pendingRow !== null &&
+      pendingRow.instruction.trim().endsWith(',') &&
+      stitchListContinuation !== null
+    ) {
+      pendingRow.instruction += ` ${normalizedLine}`
+      pendingRow.stitchCount = Number(stitchListContinuation[1])
+      pendingRow = null
+      return
+    }
+
+    // Sem uma continuação reconhecida, encerra a associação.
     pendingRow = null
 
     if (!normalizedLine) {

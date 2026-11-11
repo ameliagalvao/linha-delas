@@ -150,4 +150,117 @@ it('não associa um total isolado quando há outro texto entre ele e a carreira'
     },
   ])
 })
+it('une uma repetição na linha seguinte à carreira sem total', () => {
+  const text = [
+    'V 2: (1 pb, 1 aum)',
+    '6 vezes (18)',
+  ].join('\n')
+
+  const result = analyzeRecipeText(text)
+
+  expect(result.rows).toEqual([
+    {
+      number: 2,
+      instruction: '(1 pb, 1 aum) 6 vezes (18)',
+      stitchCount: 18,
+    },
+  ])
+
+  expect(result.unrecognizedLines).toEqual([])
+})
+it('não une uma repetição separada por uma linha em branco', () => {
+  const text = [
+    'V 2: (1 pb, 1 aum)',
+    '',
+    '6 vezes (18)',
+  ].join('\n')
+
+  const result = analyzeRecipeText(text)
+
+  expect(result.rows).toEqual([
+    {
+      number: 2,
+      instruction: '(1 pb, 1 aum)',
+      stitchCount: null,
+    },
+  ])
+
+  expect(result.unrecognizedLines).toEqual([
+    {
+      lineNumber: 3,
+      text: '6 vezes (18)',
+    },
+  ])
+})
+
+it('não incorpora uma observação com número entre parênteses', () => {
+  const text = [
+    'V 2: (1 pb, 1 aum)',
+    'Veja a montagem na página (18)',
+  ].join('\n')
+
+  const result = analyzeRecipeText(text)
+
+  expect(result.rows).toEqual([
+    {
+      number: 2,
+      instruction: '(1 pb, 1 aum)',
+      stitchCount: null,
+    },
+  ])
+
+  expect(result.unrecognizedLines).toEqual([
+    {
+      lineNumber: 2,
+      text: 'Veja a montagem na página (18)',
+    },
+  ])
+})
+it('une uma continuação de pontos sem incorporar a próxima carreira', () => {
+  const text = [
+    'V 2: 6 pb,',
+    '6 aum (18)',
+    'V 3: 18 pb (18)',
+  ].join('\n')
+
+  const result = analyzeRecipeText(text)
+
+  expect(result.rows).toEqual([
+    {
+      number: 2,
+      instruction: '6 pb, 6 aum (18)',
+      stitchCount: 18,
+    },
+    {
+      number: 3,
+      instruction: '18 pb (18)',
+      stitchCount: 18,
+    },
+  ])
+
+  expect(result.unrecognizedLines).toEqual([])
+})
+it('preserva uma lista de pontos quando a carreira anterior não termina em vírgula', () => {
+  const text = [
+    'V 2: 6 pb',
+    '6 aum (18)',
+  ].join('\n')
+
+  const result = analyzeRecipeText(text)
+
+  expect(result.rows).toEqual([
+    {
+      number: 2,
+      instruction: '6 pb',
+      stitchCount: null,
+    },
+  ])
+
+  expect(result.unrecognizedLines).toEqual([
+    {
+      lineNumber: 2,
+      text: '6 aum (18)',
+    },
+  ])
+})
 })
