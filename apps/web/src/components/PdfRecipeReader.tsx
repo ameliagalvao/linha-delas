@@ -8,7 +8,12 @@ import type { CrochetRow } from '../domain/recipe/types'
 import { RowStitchCountEditor } from './RowStitchCountEditor'
 import { updateRowStitchCount } from '../domain/recipe/updateRowStitchCount'
 import { calculateRecipeStitches } from '../domain/recipe/calculateRecipeStitches'
+import { AddRecipeRowForm } from './AddRecipeRowForm'
 import './PdfRecipeReader.css'
+
+type ReviewedCrochetRow = CrochetRow & {
+  id: string
+}
 
 export function PdfRecipeReader() {
   const inputId = useId()
@@ -22,7 +27,7 @@ export function PdfRecipeReader() {
     useState<RecipeTextAnalysis | null>(null)
 
   const [reviewedRows, setReviewedRows] =
-    useState<CrochetRow[]>([])
+    useState<ReviewedCrochetRow[]>([])
 
   const hasRecognizedStitchCounts =
     analysis?.rows.some(row => row.stitchCount !== null) ?? false
@@ -43,11 +48,46 @@ export function PdfRecipeReader() {
   })
 
   function handleStitchCountSave(
-    rowIndex: number,
+    rowId: string,
     stitchCount: number | null,
   ) {
+    setReviewedRows(currentRows => {
+      const rowIndex = currentRows.findIndex(row => row.id === rowId)
+
+      if (rowIndex === -1) {
+        return currentRows
+      }
+
+      return updateRowStitchCount(
+        currentRows,
+        rowIndex,
+        stitchCount,
+      )
+    })
+  }
+
+  function handleRowAdd(row: CrochetRow) {
+    const newRow: ReviewedCrochetRow = {
+      ...row,
+      id: crypto.randomUUID(),
+    }
+
+    setReviewedRows(currentRows => [...currentRows, newRow])
+  }
+
+  function handleRowRemove(row: ReviewedCrochetRow) {
+    const confirmed = window.confirm(
+      `Remover da revisão a carreira ${row.number}?\n\n` +
+      `${row.instruction}\n\n` +
+      'Ela deixará de participar da soma. O texto extraído será preservado.',
+    )
+
+    if (!confirmed) {
+      return
+    }
+
     setReviewedRows(currentRows =>
-      updateRowStitchCount(currentRows, rowIndex, stitchCount),
+      currentRows.filter(currentRow => currentRow.id !== row.id),
     )
   }
 
@@ -90,7 +130,10 @@ export function PdfRecipeReader() {
       setResult(extracted)
       setAnalysis(extractedAnalysis)
       setReviewedRows(
-        extractedAnalysis.rows.map(row => ({ ...row })),
+        extractedAnalysis.rows.map(row => ({
+          ...row,
+          id: crypto.randomUUID(),
+        })),
       )
     } catch (error) {
       console.error('Falha ao ler o PDF:', error)
@@ -164,13 +207,12 @@ export function PdfRecipeReader() {
           {analysis && (
             <div className="recipe-review">
               <h3>Conferência da leitura</h3>
-
               <p>
-                Carreiras reconhecidas: {analysis.rows.length}.
-                Confira o resultado com a receita original: reconhecer
-                carreiras não garante que todas as instruções foram lidas.
+                Carreiras reconhecidas na extração: {analysis.rows.length}.
+                {' '}Carreiras na revisão: {reviewedRows.length}.
+                {' '}Confira a lista com o PDF original para identificar
+                instruções ausentes ou itens incluídos incorretamente.
               </p>
-
               <section
                 className="recipe-stitch-summary"
                 aria-labelledby={`${inputId}-stitch-summary`}
@@ -230,18 +272,19 @@ export function PdfRecipeReader() {
               {reviewedRows.length > 0 && (
                 <details>
                   <summary>
-                    Conferir e corrigir totais ({reviewedRows.length})
+                    Conferir e corrigir carreiras ({reviewedRows.length})
                   </summary>
 
                   <p>
-                    Confira cada total com o PDF original.
+                    Confira cada instrução e total com o PDF original.
+                    Remova apenas itens que não devem participar da soma.
                     As alterações ficam apenas nesta sessão e são
                     perdidas ao recarregar a página ou escolher outro arquivo.
                   </p>
 
                   <ol>
                     {reviewedRows.map((row, index) => (
-                      <li key={index}>
+                      <li key={row.id}>
                         <h4>
                           Item {index + 1} — carreira indicada: {row.number}
                         </h4>
@@ -253,14 +296,32 @@ export function PdfRecipeReader() {
                         <RowStitchCountEditor
                           stitchCount={row.stitchCount}
                           onSave={value =>
-                            handleStitchCountSave(index, value)
+                            handleStitchCountSave(row.id, value)
                           }
                         />
+
+                        <button
+                          type="button"
+                          className="recipe-remove-button"
+                          onClick={() => handleRowRemove(row)}
+                          aria-label={
+                            `Remover item ${index + 1}, ` +
+                            `carreira indicada ${row.number}`
+                          }
+                        >
+                          Remover da revisão
+                        </button>
                       </li>
                     ))}
                   </ol>
                 </details>
               )}
+
+              <details>
+                <summary>Adicionar uma carreira que faltou</summary>
+
+                <AddRecipeRowForm onAdd={handleRowAdd} />
+              </details>
 
               {rowsWithoutStitchCount.length > 0 && (
                 <details>
@@ -277,8 +338,8 @@ export function PdfRecipeReader() {
                   </p>
 
                   <ul>
-                    {rowsWithoutStitchCount.map((row, index) => (
-                      <li key={index}>
+                    {rowsWithoutStitchCount.map(row => (
+                      <li key={row.id}>
                         <strong>Carreira indicada: {row.number}</strong>
                         <p className="recipe-review-text">
                           {row.instruction}

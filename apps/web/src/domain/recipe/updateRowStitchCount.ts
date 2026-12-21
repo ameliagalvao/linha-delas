@@ -1,10 +1,10 @@
 import type { CrochetRow } from './types'
 
-export function updateRowStitchCount(
-  rows: CrochetRow[],
+export function updateRowStitchCount<T extends CrochetRow>(
+  rows: T[],
   rowIndex: number,
   stitchCount: number | null,
-): CrochetRow[] {
+): T[] {
   if (
     !Number.isSafeInteger(rowIndex) ||
     rowIndex < 0 ||

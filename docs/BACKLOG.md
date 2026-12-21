@@ -61,8 +61,8 @@ O projeto aplica conhecimentos de requisitos, desenvolvimento web, modelagem de 
 - [x] Atualizar a soma ao aplicar correções manuais.
 - [x] Não considerar completo um cálculo sem carreiras.
 - [x] Explicar que a soma das carreiras listadas pode não representar o total da peça.
-- [ ] Usar identificadores estáveis para manter cada editor associado à carreira correta durante inclusões e remoções.
-- [ ] Permitir adicionar carreiras ausentes e remover itens reconhecidos incorretamente.
+- [x] Usar identificadores estáveis para manter cada editor associado à carreira correta durante inclusões e remoções.
+- [x] Permitir adicionar carreiras ausentes e remover itens reconhecidos incorretamente.
 - [ ] Facilitar o acesso à correção a partir da lista de carreiras sem total.
 - [ ] Permitir corrigir o número e a instrução de uma carreira.
 - [ ] Organizar as carreiras por partes e permitir revisar a quantidade de cada parte.

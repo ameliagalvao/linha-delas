@@ -98,4 +98,36 @@ it('rejeita uma atualização em uma lista vazia', () => {
     updateRowStitchCount([], 0, 6),
   ).toThrow(RangeError)
 })
+
+it('preserva os identificadores ao atualizar uma carreira', () => {
+    const rows = [
+      {
+        id: 'cabeca-1',
+        number: 1,
+        instruction: '6 pb no anel mágico',
+        stitchCount: null,
+      },
+      {
+        id: 'braco-1',
+        number: 1,
+        instruction: '8 pb no anel mágico',
+        stitchCount: null,
+      },
+    ]
+
+    const updatedRows = updateRowStitchCount(rows, 1, 8)
+
+    expect(updatedRows.map(row => row.id)).toEqual([
+      'cabeca-1',
+      'braco-1',
+    ])
+    expect(updatedRows[0]).toBe(rows[0])
+    expect(updatedRows[1]).toEqual({
+      id: 'braco-1',
+      number: 1,
+      instruction: '8 pb no anel mágico',
+      stitchCount: 8,
+    })
+    expect(rows[1].stitchCount).toBeNull()
+  })
 })
