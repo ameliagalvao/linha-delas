@@ -101,3 +101,36 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.row-count-editor {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1rem 1.5rem;
+}
+
+.row-count-editor label {
+  font-weight: 700;
+}
+
+.row-count-editor p {
+  margin: 0;
+}
+
+.row-count-editor input,
+.row-count-editor button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.75rem;
+  font: inherit;
+}
+
+.row-count-editor input:focus-visible,
+.row-count-editor button:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+}
+
+.row-count-editor [role="alert"] {
+  color: #a11212;
+}

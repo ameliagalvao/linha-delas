@@ -230,6 +230,39 @@ Competências aplicadas:
 - Desenvolvimento orientado por testes, expressões regulares,
   processamento de texto e manutenção de regras de domínio.
 
+### Aula 10 — Revisão manual dos totais — 21/12/2026
+
+Implementado:
+- Função de atualização do total por posição na lista, sem modificar
+  os dados originais nem confundir carreiras com números repetidos.
+- Validação de posições e totais: aceita inteiros seguros não negativos
+  e null para total desconhecido.
+- Separação entre análise original e carreiras em revisão no estado do React.
+- Componente de edição com campo, botão de aplicação e mensagens de retorno.
+- Atualização das pendências após cada correção.
+- Limpeza da revisão ao selecionar outro arquivo.
+
+Validação:
+- 81 testes automatizados aprovados.
+- ESLint sem erros e compilação de produção concluída.
+- Conferência manual da edição, rejeição de valores inválidos
+  e troca de PDF.
+
+Limitações:
+- As correções são perdidas ao recarregar a página ou trocar o arquivo.
+- Ainda não é possível adicionar ou excluir carreiras pela interface.
+- A edição dos totais não garante que a receita foi lida completamente.
+- A tela ainda não apresenta a soma dos pontos revisados.
+
+Melhorias previstas:
+- Permitir acessar a edição diretamente pela lista de pendências.
+- Integrar os dados revisados ao cálculo, sinalizando resultados parciais.
+- Melhorar a navegação em receitas com muitas carreiras.
+
+Competências aplicadas:
+- TypeScript, imutabilidade, testes automatizados, validação de entradas,
+  gerenciamento de estado em React, componentização e acessibilidade.
+
 ## Como manter este documento
 
 Ao terminar uma aula, atualizar o estado atual e as limitações, ajustar as tarefas pendentes e acrescentar um registro breve com entregas, decisões relevantes, competências e evidências. Não repetir o mesmo andamento em outros arquivos.

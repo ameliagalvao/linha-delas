@@ -3,6 +3,10 @@ import type { ChangeEvent } from 'react'
 import { extractPdfText } from '../infrastructure/pdf/extractPdfText'
 import type { ExtractedPdfText } from '../infrastructure/pdf/extractPdfText'
 import { analyzeRecipeText } from '../domain/recipe/analyzeRecipeText'
+import type { RecipeTextAnalysis } from '../domain/recipe/analyzeRecipeText'
+import type { CrochetRow } from '../domain/recipe/types'
+import { RowStitchCountEditor } from './RowStitchCountEditor'
+import { updateRowStitchCount } from '../domain/recipe/updateRowStitchCount'
 import './PdfRecipeReader.css'
 
 export function PdfRecipeReader() {
@@ -13,15 +17,26 @@ export function PdfRecipeReader() {
   const [fileName, setFileName] = useState('')
   const [result, setResult] = useState<ExtractedPdfText | null>(null)
   
-  const analysis = result
-    ? analyzeRecipeText(result.text)
-    : null
+  const [analysis, setAnalysis] =
+    useState<RecipeTextAnalysis | null>(null)
+
+  const [reviewedRows, setReviewedRows] =
+    useState<CrochetRow[]>([])
 
   const hasRecognizedStitchCounts =
     analysis?.rows.some(row => row.stitchCount !== null) ?? false
 
-  const rowsWithoutStitchCount =
-    analysis?.rows.filter(row => row.stitchCount === null) ?? []
+    const rowsWithoutStitchCount =
+    reviewedRows.filter(row => row.stitchCount === null)
+
+  function handleStitchCountSave(
+    rowIndex: number,
+    stitchCount: number | null,
+  ) {
+    setReviewedRows(currentRows =>
+      updateRowStitchCount(currentRows, rowIndex, stitchCount),
+    )
+  }
 
   async function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0]
@@ -35,6 +50,8 @@ export function PdfRecipeReader() {
     setError('')
     setResult(null)
     setFileName('')
+    setAnalysis(null)
+    setReviewedRows([])
 
     if (!file.name.toLowerCase().endsWith('.pdf')) {
       setError('Escolha um arquivo em formato PDF.')
@@ -55,7 +72,13 @@ export function PdfRecipeReader() {
         return
       }
 
+      const extractedAnalysis = analyzeRecipeText(extracted.text)
+
       setResult(extracted)
+      setAnalysis(extractedAnalysis)
+      setReviewedRows(
+        extractedAnalysis.rows.map(row => ({ ...row })),
+      )
     } catch (error) {
       console.error('Falha ao ler o PDF:', error)
 
@@ -133,6 +156,41 @@ export function PdfRecipeReader() {
                 Confira o resultado com a receita original: reconhecer
                 carreiras não garante que todas as instruções foram lidas.
               </p>
+              
+              {reviewedRows.length > 0 && (
+                <details>
+                  <summary>
+                    Conferir e corrigir totais ({reviewedRows.length})
+                  </summary>
+
+                  <p>
+                    Confira cada total com o PDF original.
+                    As alterações ficam apenas nesta sessão e são
+                    perdidas ao recarregar a página ou escolher outro arquivo.
+                  </p>
+
+                  <ol>
+                    {reviewedRows.map((row, index) => (
+                      <li key={index}>
+                        <h4>
+                          Item {index + 1} — carreira indicada: {row.number}
+                        </h4>
+
+                        <p className="recipe-review-text">
+                          {row.instruction}
+                        </p>
+
+                        <RowStitchCountEditor
+                          stitchCount={row.stitchCount}
+                          onSave={value =>
+                            handleStitchCountSave(index, value)
+                          }
+                        />
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              )}
 
               {rowsWithoutStitchCount.length > 0 && (
                 <details>
@@ -144,6 +202,8 @@ export function PdfRecipeReader() {
                   <p>
                     Confira se estes trechos são realmente carreiras de crochê
                     e se o total aparece em outra linha da receita.
+                    Para informar o total, abra “Conferir e corrigir totais”
+                    acima e localize a mesma instrução.
                   </p>
 
                   <ul>
