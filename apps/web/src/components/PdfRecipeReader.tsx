@@ -7,6 +7,7 @@ import type { RecipeTextAnalysis } from '../domain/recipe/analyzeRecipeText'
 import type { CrochetRow } from '../domain/recipe/types'
 import { RowStitchCountEditor } from './RowStitchCountEditor'
 import { updateRowStitchCount } from '../domain/recipe/updateRowStitchCount'
+import { calculateRecipeStitches } from '../domain/recipe/calculateRecipeStitches'
 import './PdfRecipeReader.css'
 
 export function PdfRecipeReader() {
@@ -26,8 +27,20 @@ export function PdfRecipeReader() {
   const hasRecognizedStitchCounts =
     analysis?.rows.some(row => row.stitchCount !== null) ?? false
 
-    const rowsWithoutStitchCount =
+  const rowsWithoutStitchCount =
     reviewedRows.filter(row => row.stitchCount === null)
+  
+  const stitchCalculation = calculateRecipeStitches({
+    name: 'Receita em revisão',
+    sourceFileName: fileName,
+    parts: [
+      {
+        name: 'Carreiras listadas',
+        quantity: 1,
+        rows: reviewedRows,
+      },
+    ],
+  })
 
   function handleStitchCountSave(
     rowIndex: number,
@@ -138,7 +151,8 @@ export function PdfRecipeReader() {
 
           <p>
             Confira se as instruções aparecem completas e na ordem correta.
-            Esta etapa ainda não calcula os pontos.
+            A soma abaixo usa os totais das carreiras listadas, incluindo
+            as correções que você aplicar.
           </p>
 
           <textarea
@@ -156,6 +170,62 @@ export function PdfRecipeReader() {
                 Confira o resultado com a receita original: reconhecer
                 carreiras não garante que todas as instruções foram lidas.
               </p>
+
+              <section
+                className="recipe-stitch-summary"
+                aria-labelledby={`${inputId}-stitch-summary`}
+              >
+                <h4 id={`${inputId}-stitch-summary`}>
+                  Soma dos pontos das carreiras listadas
+                </h4>
+
+                <div role="status" aria-atomic="true">
+                  {reviewedRows.length === 0 ? (
+                    <p>
+                      Não há carreiras para calcular. Confira o texto
+                      extraído e os trechos não reconhecidos abaixo.
+                    </p>
+                  ) : stitchCalculation.isComplete ? (
+                    <>
+                      <p className="recipe-stitch-summary-value">
+                        Soma: {stitchCalculation.totalStitches.toLocaleString(
+                          'pt-BR',
+                        )} pontos.
+                      </p>
+
+                      <p>
+                        Todas as carreiras listadas possuem um total
+                        informado. Confira os valores com o PDF original.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="recipe-stitch-summary-value">
+                        Soma parcial: {
+                          stitchCalculation.totalStitches.toLocaleString(
+                            'pt-BR',
+                          )
+                        } pontos.
+                      </p>
+
+                      <p>
+                        Carreiras sem total informado:{' '}
+                        {stitchCalculation.unidentifiedRows}.
+                        A soma considera apenas os totais preenchidos.
+                      </p>
+                    </>
+                  )}
+                </div>
+
+                {reviewedRows.length > 0 && (
+                  <p>
+                    Cada carreira listada entra uma vez nesta soma.
+                    Instruções não reconhecidas e quantidades de partes,
+                    como “faça duas vezes”, ainda precisam ser conferidas.
+                    Este valor pode não representar o total da peça.
+                  </p>
+                )}
+              </section>
 
               {reviewedRows.length > 0 && (
                 <details>

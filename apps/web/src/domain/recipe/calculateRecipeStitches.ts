@@ -11,9 +11,12 @@ export function calculateRecipeStitches(
 ): RecipeStitchCalculation {
   let totalStitches = 0
   let unidentifiedRows = 0
+  let rowCount = 0
 
   for (const part of recipe.parts) {
     for (const row of part.rows) {
+      rowCount += 1
+
       if (row.stitchCount === null) {
         unidentifiedRows += 1
         continue
@@ -26,6 +29,6 @@ export function calculateRecipeStitches(
   return {
     totalStitches,
     unidentifiedRows,
-    isComplete: unidentifiedRows === 0,
+    isComplete: rowCount > 0 && unidentifiedRows === 0,
   }
 }

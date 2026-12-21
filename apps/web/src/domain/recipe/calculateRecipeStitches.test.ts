@@ -84,4 +84,26 @@ describe('calculateRecipeStitches', () => {
       isComplete: false,
     })
   })
+
+  it('não considera completo um cálculo sem carreiras', () => {
+    const recipe: CrochetRecipe = {
+      name: 'Receita sem carreiras reconhecidas',
+      sourceFileName: 'receita.pdf',
+      parts: [
+        {
+          name: 'Carreiras listadas',
+          quantity: 1,
+          rows: [],
+        },
+      ],
+    }
+
+    const result = calculateRecipeStitches(recipe)
+
+    expect(result).toEqual({
+      totalStitches: 0,
+      unidentifiedRows: 0,
+      isComplete: false,
+    })
+  })
 })

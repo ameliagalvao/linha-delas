@@ -134,3 +134,26 @@
 .row-count-editor [role="alert"] {
   color: #a11212;
 }
+
+.recipe-stitch-summary {
+  margin-block: 1.5rem;
+  padding: 1rem;
+  border: 1px solid #667085;
+  border-radius: 0.5rem;
+  background: #f4f8f6;
+  color: #1f2937;
+}
+
+.recipe-stitch-summary h4 {
+  margin-top: 0;
+  font-size: 1.125rem;
+}
+
+.recipe-stitch-summary-value {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.recipe-stitch-summary > p:last-child {
+  margin-bottom: 0;
+}

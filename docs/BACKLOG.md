@@ -49,22 +49,45 @@ O projeto aplica conhecimentos de requisitos, desenvolvimento web, modelagem de 
 
 ### Contagem e revisão — prioridade imediata
 
-- [X] Interpretar intervalos de carreiras com testes, começando por casos como `V 7-10: pb em cada pb (24)` → quatro carreiras, 96 pontos.
-- [ ] Preservar trechos não reconhecidos e informar pendências, evitando apresentar um total parcial como completo.
-- [ ] Tratar outros formatos de totais e instruções divididas em mais de uma linha.
+- [x] Interpretar intervalos de carreiras com testes, começando por casos como `V 7-10: pb em cada pb (24)` → quatro carreiras, 96 pontos.
+- [x] Preservar trechos não reconhecidos e indicar sua posição no texto extraído.
+- [x] Exibir carreiras sem total identificado e trechos não reconhecidos para conferência.
+- [x] Unir continuações reconhecidas na linha imediatamente seguinte: total isolado, repetição e lista de pontos, conforme as regras cobertas pelos testes.
+- [x] Permitir informar, corrigir e limpar manualmente o total de uma carreira, distinguindo zero de total não informado.
+- [x] Validar os totais manuais, rejeitando valores negativos, fracionários e números fora do intervalo de inteiros seguros.
+- [x] Preservar a análise original ao aplicar correções nos totais.
+- [x] Exibir a soma dos totais revisados das carreiras listadas.
+- [x] Distinguir soma parcial, carreiras com todos os totais informados e ausência de carreiras.
+- [x] Atualizar a soma ao aplicar correções manuais.
+- [x] Não considerar completo um cálculo sem carreiras.
+- [x] Explicar que a soma das carreiras listadas pode não representar o total da peça.
+- [ ] Usar identificadores estáveis para manter cada editor associado à carreira correta durante inclusões e remoções.
+- [ ] Permitir adicionar carreiras ausentes e remover itens reconhecidos incorretamente.
+- [ ] Facilitar o acesso à correção a partir da lista de carreiras sem total.
+- [ ] Permitir corrigir o número e a instrução de uma carreira.
+- [ ] Organizar as carreiras por partes e permitir revisar a quantidade de cada parte.
+- [ ] Identificar repetições de peças e alternativas, permitindo confirmar quantidades e selecionar a versão desejada.
+- [ ] Exibir totais por parte e por receita a partir dos dados revisados, com pendências e explicação do resultado.
+
+### Evolução da interpretação de PDFs
+
+- [ ] Ampliar os formatos de totais reconhecidos e o tratamento de instruções divididas em várias linhas.
 - [ ] Preservar contexto de páginas e blocos na extração e tratar a ordem de leitura em colunas.
-- [ ] Identificar partes, repetições de peças e alternativas, permitindo selecionar a versão desejada.
-- [ ] Permitir revisão e correção das carreiras e partes pela artesã.
-- [ ] Integrar os dados revisados ao cálculo, exibindo totais por parte e por receita, pendências e explicação do resultado.
-- [ ] Ampliar os testes a cada novo formato e regra de contagem.
+- [ ] Criar um dicionário de abreviações de crochê.
+- [ ] Interpretar pontos básicos, aumentos, diminuições e repetições para calcular carreiras sem total declarado.
 
 ### Robustez e experiência da usuária
 
 - [ ] Definir limite de tamanho e ampliar as validações do arquivo PDF.
-- [ ] Criar um dicionário de abreviações de crochê.
-- [ ] Interpretar pontos básicos, aumentos, diminuições e repetições para calcular carreiras sem total declarado.
-- [ ] Manter textos legíveis, contraste, botões grandes, linguagem simples e pouca informação por tela; verificar teclado, foco e ampliação da interface.
+- [ ] Revisar a acessibilidade do fluxo completo: teclado, foco, ampliação, contraste, legibilidade, tamanho dos controles e clareza das mensagens.
 - [ ] Realizar testes com artesãs e ajustar o fluxo conforme as dificuldades observadas.
+
+### Critérios contínuos de desenvolvimento
+
+- Acrescentar testes para cada novo formato e regra de contagem, incluindo casos que não devem ser reconhecidos.
+- Manter textos legíveis, contraste, botões grandes, linguagem simples e pouca informação por tela.
+- Preservar instruções não interpretadas e explicitar os limites dos resultados apresentados.
+- Manter a leitura local do PDF e informar que as alterações da revisão são perdidas ao recarregar a página ou escolher outro arquivo.
 
 ### Evoluções futuras
 
