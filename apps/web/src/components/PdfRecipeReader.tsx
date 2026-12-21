@@ -16,7 +16,7 @@ export function PdfRecipeReader() {
   const [error, setError] = useState('')
   const [fileName, setFileName] = useState('')
   const [result, setResult] = useState<ExtractedPdfText | null>(null)
-  
+
   const [analysis, setAnalysis] =
     useState<RecipeTextAnalysis | null>(null)
 
@@ -122,7 +122,7 @@ export function PdfRecipeReader() {
       </p>
 
       {error && <p role="alert">{error}</p>}
-      
+
       {result && !hasRecognizedStitchCounts && (
   <p role="alert">
     Encontramos texto no arquivo, mas não conseguimos identificar
@@ -156,7 +156,7 @@ export function PdfRecipeReader() {
                 Confira o resultado com a receita original: reconhecer
                 carreiras não garante que todas as instruções foram lidas.
               </p>
-              
+
               {reviewedRows.length > 0 && (
                 <details>
                   <summary>
