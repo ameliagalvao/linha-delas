@@ -9,11 +9,13 @@ import { RowStitchCountEditor } from './RowStitchCountEditor'
 import { updateRowStitchCount } from '../domain/recipe/updateRowStitchCount'
 import { calculateRecipeStitches } from '../domain/recipe/calculateRecipeStitches'
 import { AddRecipeRowForm } from './AddRecipeRowForm'
+import { buildReviewedRecipe } from '../domain/recipe/buildReviewedRecipe'
+import type {
+  ReviewedCrochetRow,
+  ReviewPart,
+} from '../domain/recipe/buildReviewedRecipe'
+import { RecipePartsEditor } from './RecipePartsEditor'
 import './PdfRecipeReader.css'
-
-type ReviewedCrochetRow = CrochetRow & {
-  id: string
-}
 
 export function PdfRecipeReader() {
   const inputId = useId()
@@ -29,23 +31,42 @@ export function PdfRecipeReader() {
   const [reviewedRows, setReviewedRows] =
     useState<ReviewedCrochetRow[]>([])
 
+  const [reviewParts, setReviewParts] = useState<ReviewPart[]>([])
+
   const hasRecognizedStitchCounts =
     analysis?.rows.some(row => row.stitchCount !== null) ?? false
 
   const rowsWithoutStitchCount =
     reviewedRows.filter(row => row.stitchCount === null)
   
-  const stitchCalculation = calculateRecipeStitches({
-    name: 'Receita em revisão',
-    sourceFileName: fileName,
-    parts: [
-      {
-        name: 'Carreiras listadas',
-        quantity: 1,
-        rows: reviewedRows,
-      },
-    ],
-  })
+  const reviewedRecipe = buildReviewedRecipe(
+    reviewedRows,
+    reviewParts,
+    fileName,
+  )
+
+  const stitchCalculation = calculateRecipeStitches(reviewedRecipe)
+
+  const unassignedRows = reviewedRows.filter(
+    row => row.partId === null,
+  )
+
+  const emptyPartCount = reviewParts.filter(
+    part => !reviewedRows.some(row => row.partId === part.id),
+  ).length
+
+  const hasPendingOrganization =
+    unassignedRows.length > 0 || emptyPartCount > 0
+
+  const partSummaries = reviewedRecipe.parts.map(part => ({
+    name: part.name,
+    quantity: part.quantity,
+    rowCount: part.rows.length,
+    calculation: calculateRecipeStitches({
+      ...reviewedRecipe,
+      parts: [part],
+    }),
+  }))
 
   function handleStitchCountSave(
     rowId: string,
@@ -70,6 +91,7 @@ export function PdfRecipeReader() {
     const newRow: ReviewedCrochetRow = {
       ...row,
       id: crypto.randomUUID(),
+      partId: null,
     }
 
     setReviewedRows(currentRows => [...currentRows, newRow])
@@ -91,6 +113,44 @@ export function PdfRecipeReader() {
     )
   }
 
+    function handlePartSave(
+    partId: string | null,
+    name: string,
+    quantity: number,
+  ) {
+    if (partId === null) {
+      const newPart: ReviewPart = {
+        id: crypto.randomUUID(),
+        name,
+        quantity,
+      }
+
+      setReviewParts(currentParts => [...currentParts, newPart])
+      return
+    }
+
+    setReviewParts(currentParts =>
+      currentParts.map(part =>
+        part.id === partId
+          ? { ...part, name, quantity }
+          : part,
+      ),
+    )
+  }
+
+  function handleRowPartChange(
+    rowId: string,
+    partId: string | null,
+  ) {
+    setReviewedRows(currentRows =>
+      currentRows.map(row =>
+        row.id === rowId
+          ? { ...row, partId }
+          : row,
+      ),
+    )
+  }
+
   async function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0]
 
@@ -105,6 +165,7 @@ export function PdfRecipeReader() {
     setFileName('')
     setAnalysis(null)
     setReviewedRows([])
+    setReviewParts([])
 
     if (!file.name.toLowerCase().endsWith('.pdf')) {
       setError('Escolha um arquivo em formato PDF.')
@@ -133,6 +194,7 @@ export function PdfRecipeReader() {
         extractedAnalysis.rows.map(row => ({
           ...row,
           id: crypto.randomUUID(),
+          partId: null,
         })),
       )
     } catch (error) {
@@ -213,59 +275,112 @@ export function PdfRecipeReader() {
                 {' '}Confira a lista com o PDF original para identificar
                 instruções ausentes ou itens incluídos incorretamente.
               </p>
+              <details>
+                <summary>Organizar partes e quantidades</summary>
+
+                <RecipePartsEditor
+                  parts={reviewParts}
+                  onSave={handlePartSave}
+                />
+              </details>
+
               <section
                 className="recipe-stitch-summary"
                 aria-labelledby={`${inputId}-stitch-summary`}
               >
                 <h4 id={`${inputId}-stitch-summary`}>
-                  Soma dos pontos das carreiras listadas
+                  Soma dos pontos da revisão
                 </h4>
 
                 <div role="status" aria-atomic="true">
                   {reviewedRows.length === 0 ? (
                     <p>
-                      Não há carreiras para calcular. Confira o texto
-                      extraído e os trechos não reconhecidos abaixo.
+                      Não há carreiras para calcular.
+                      Confira a extração ou adicione uma carreira.
                     </p>
-                  ) : stitchCalculation.isComplete ? (
+                  ) : (
                     <>
                       <p className="recipe-stitch-summary-value">
-                        Soma: {stitchCalculation.totalStitches.toLocaleString(
+                        {stitchCalculation.isComplete &&
+                        !hasPendingOrganization
+                          ? 'Soma das partes: '
+                          : 'Soma provisória: '}
+                        {stitchCalculation.totalStitches.toLocaleString(
                           'pt-BR',
                         )} pontos.
                       </p>
 
                       <p>
-                        Todas as carreiras listadas possuem um total
-                        informado. Confira os valores com o PDF original.
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      <p className="recipe-stitch-summary-value">
-                        Soma parcial: {
-                          stitchCalculation.totalStitches.toLocaleString(
-                            'pt-BR',
-                          )
-                        } pontos.
+                        Carreiras sem total informado:{' '}
+                        {stitchCalculation.unidentifiedRows}.
                       </p>
 
                       <p>
-                        Carreiras sem total informado:{' '}
-                        {stitchCalculation.unidentifiedRows}.
-                        A soma considera apenas os totais preenchidos.
+                        Carreiras sem parte definida:{' '}
+                        {unassignedRows.length}.
                       </p>
                     </>
+                  )}
+
+                  {emptyPartCount > 0 && (
+                    <p>
+                      Partes sem carreiras associadas: {emptyPartCount}.
+                      Confira se faltou associar suas instruções.
+                    </p>
                   )}
                 </div>
 
                 {reviewedRows.length > 0 && (
-                  <p>
-                    Cada carreira listada entra uma vez nesta soma.
-                    Instruções não reconhecidas e quantidades de partes,
-                    como “faça duas vezes”, ainda precisam ser conferidas.
-                    Este valor pode não representar o total da peça.
-                  </p>
+                  <>
+                    <p>
+                      A soma considera os totais informados e a quantidade
+                      de cada parte. Carreiras sem parte definida entram
+                      uma vez, provisoriamente.
+                    </p>
+
+                    <p>
+                      Confira a organização, as quantidades e as instruções
+                      com o PDF original. Trechos não reconhecidos e
+                      alternativas da receita ainda precisam de revisão.
+                    </p>
+
+                    <details>
+                      <summary>Ver subtotais por parte</summary>
+
+                      <ul>
+                        {partSummaries.map((part, index) => (
+                          <li key={index}>
+                            <h5>{part.name}</h5>
+
+                            <p>
+                              Quantidade: {part.quantity}.
+                              {' '}Carreiras listadas: {part.rowCount}.
+                            </p>
+
+                            {part.rowCount === 0 ? (
+                              <p>Sem carreiras para calcular.</p>
+                            ) : (
+                              <>
+                                <p>
+                                  {part.calculation.isComplete
+                                    ? 'Subtotal'
+                                    : 'Subtotal parcial'}
+                                  {' '}para a quantidade informada:{' '}
+                                  {part.calculation.totalStitches
+                                    .toLocaleString('pt-BR')} pontos.
+                                </p>
+
+                                <p>
+                                  Carreiras sem total informado:{' '}
+                                  {part.calculation.unidentifiedRows}.
+                                </p>
+                              </>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  </>
                 )}
               </section>
 
@@ -292,6 +407,31 @@ export function PdfRecipeReader() {
                         <p className="recipe-review-text">
                           {row.instruction}
                         </p>
+
+                        <div className="recipe-part-assignment">
+                          <label htmlFor={`${inputId}-part-${row.id}`}>
+                            Parte desta carreira
+                          </label>
+
+                          <select
+                            id={`${inputId}-part-${row.id}`}
+                            value={row.partId ?? ''}
+                            onChange={event =>
+                              handleRowPartChange(
+                                row.id,
+                                event.currentTarget.value || null,
+                              )
+                            }
+                          >
+                            <option value="">Sem parte definida</option>
+
+                            {reviewParts.map(part => (
+                              <option key={part.id} value={part.id}>
+                                {part.name} — quantidade: {part.quantity}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
 
                         <RowStitchCountEditor
                           stitchCount={row.stitchCount}

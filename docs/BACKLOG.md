@@ -65,9 +65,10 @@ O projeto aplica conhecimentos de requisitos, desenvolvimento web, modelagem de 
 - [x] Permitir adicionar carreiras ausentes e remover itens reconhecidos incorretamente.
 - [ ] Facilitar o acesso à correção a partir da lista de carreiras sem total.
 - [ ] Permitir corrigir o número e a instrução de uma carreira.
-- [ ] Organizar as carreiras por partes e permitir revisar a quantidade de cada parte.
-- [ ] Identificar repetições de peças e alternativas, permitindo confirmar quantidades e selecionar a versão desejada.
-- [ ] Exibir totais por parte e por receita a partir dos dados revisados, com pendências e explicação do resultado.
+- [x] Organizar as carreiras por partes e permitir revisar a quantidade de cada parte.
+- [x] Permitir informar manualmente quantidades de partes repetidas.
+- [ ] Identificar automaticamente partes, repetições e alternativas, permitindo confirmar a interpretação e selecionar a versão desejada.
+- [x] Exibir totais por parte e por receita a partir dos dados revisados, com pendências e explicação do resultado.
 
 ### Evolução da interpretação de PDFs
 

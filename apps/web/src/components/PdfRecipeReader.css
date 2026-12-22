@@ -175,3 +175,40 @@
   outline: 3px solid #005fcc;
   outline-offset: 3px;
 }
+
+.recipe-part-assignment {
+  margin-block: 1rem;
+}
+
+.recipe-part-assignment select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.75rem;
+  border: 1px solid #667085;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: #1f2937;
+  font: inherit;
+  color-scheme: light;
+}
+
+.recipe-part-button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.recipe-part-assignment select:focus-visible,
+.recipe-part-button:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+}
+
+.recipe-stitch-summary h5 {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+}
